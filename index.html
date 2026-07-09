@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부산 여행 · 7월 10–12일</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gothic+A1:wght@300;400;500;700;800&display=swap');
+
+  :root{
+    --ink:#12303a;
+    --sea-deep:#0e5a6b;
+    --sea:#1a8ba0;
+    --foam:#e8f4f4;
+    --sand:#f7f3ea;
+    --coral:#e8734a;
+    --paper:#fbfaf6;
+    --line:#d6dede;
+    --muted:#5d7078;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Gothic A1',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .lang-bar{
+    position:fixed;top:14px;right:14px;z-index:50;
+    display:flex;gap:4px;background:rgba(255,255,255,.9);
+    border:1px solid rgba(14,90,107,.2);border-radius:100px;
+    padding:4px;backdrop-filter:blur(6px);
+    box-shadow:0 4px 14px -6px rgba(14,90,107,.4);
+  }
+  .lang-bar button{
+    font-family:'Gothic A1',sans-serif;
+    border:none;background:transparent;cursor:pointer;
+    font-size:.78rem;font-weight:700;color:var(--muted);
+    padding:6px 14px;border-radius:100px;transition:.2s;
+  }
+  .lang-bar button.active{background:var(--sea-deep);color:#fff;}
+
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,#0e5a6b 0%,#1a8ba0 55%,#3ba9b8 100%);
+    color:#fff;padding:64px 24px 120px;overflow:hidden;text-align:center;
+  }
+  .hero .eyebrow{
+    font-size:.8rem;letter-spacing:.5em;text-transform:uppercase;
+    font-weight:500;opacity:.85;margin-bottom:20px;padding-left:.5em;
+  }
+  .hero h1{
+    font-family:'Gowun Batang',serif;font-weight:700;
+    font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.05;letter-spacing:-.01em;
+  }
+  .hero h1 .sub{display:block;font-size:.42em;font-weight:400;letter-spacing:.15em;margin-top:18px;opacity:.9;}
+  .hero .meta{
+    margin-top:32px;display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;
+    font-size:.9rem;font-weight:500;
+  }
+  .hero .meta span{
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    padding:7px 16px;border-radius:100px;backdrop-filter:blur(4px);
+  }
+  .wave{position:absolute;left:0;bottom:-1px;width:100%;height:80px;display:block;}
+
+  .wrap{max-width:820px;margin:0 auto;padding:0 22px;}
+  main{margin-top:-70px;position:relative;z-index:2;padding-bottom:80px;}
+
+  .day{
+    background:var(--paper);border-radius:20px;
+    box-shadow:0 12px 40px -18px rgba(14,90,107,.45);
+    border:1px solid #e7eceb;margin-bottom:34px;overflow:hidden;
+  }
+  .day-head{
+    display:flex;align-items:baseline;gap:16px;padding:26px 30px 20px;
+    background:linear-gradient(100deg,var(--foam),#f4f1e8);
+    border-bottom:1px solid #e2e8e6;
+  }
+  .day-num{font-family:'Gowun Batang',serif;font-size:2.7rem;font-weight:700;color:var(--sea-deep);line-height:1;}
+  .day-head .info h2{font-size:1.15rem;font-weight:800;letter-spacing:-.01em;}
+  .day-head .info .date{font-size:.82rem;color:var(--muted);font-weight:500;letter-spacing:.03em;margin-top:2px;}
+  .day-head .tag{
+    margin-left:auto;align-self:center;font-size:.72rem;font-weight:700;letter-spacing:.08em;
+    color:var(--coral);border:1.5px solid var(--coral);padding:5px 12px;border-radius:100px;white-space:nowrap;
+  }
+  .route-btn-wrap{padding:0 30px 4px;}
+  .route-btn{
+    display:inline-flex;align-items:center;gap:7px;width:100%;justify-content:center;
+    font-family:'Gothic A1',sans-serif;font-size:.85rem;font-weight:700;
+    color:#fff;text-decoration:none;background:var(--sea-deep);
+    padding:11px 16px;border-radius:12px;transition:.2s;
+    border:none;cursor:pointer;
+  }
+  .route-btn:hover{background:var(--sea);}
+  .route-btn svg{width:16px;height:16px;flex:none;}
+
+  .timeline{padding:14px 30px 30px;}
+  .stop{position:relative;padding:18px 0 18px 34px;border-left:2px solid #dce6e4;}
+  .stop:last-child{border-left-color:transparent;}
+  .stop::before{
+    content:"";position:absolute;left:-8px;top:22px;width:14px;height:14px;border-radius:50%;
+    background:var(--sea);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--sea);
+  }
+  .stop.meal::before{background:var(--coral);box-shadow:0 0 0 1.5px var(--coral);}
+  .stop.cafe::before{background:#c9973f;box-shadow:0 0 0 1.5px #c9973f;}
+  .stop .time{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--sea-deep);text-transform:uppercase;}
+  .stop .name{font-size:1.06rem;font-weight:700;margin:2px 0 4px;}
+  .stop .name .badge{
+    font-size:.66rem;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:5px;margin-left:8px;
+    vertical-align:middle;position:relative;top:-1px;
+  }
+  .badge.b-meal{background:#fbe4da;color:#b8461f;}
+  .badge.b-cafe{background:#f3e7c9;color:#8a6413;}
+  .badge.b-see{background:#dcefef;color:#0e5a6b;}
+  .stop .desc{font-size:.92rem;color:var(--muted);}
+  .stop .desc strong{color:var(--ink);font-weight:700;}
+
+  .maplink{
+    display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+    font-size:.78rem;font-weight:700;color:var(--sea-deep);text-decoration:none;
+    background:#eaf4f4;border:1px solid #cfe4e4;padding:5px 12px;border-radius:100px;transition:.2s;
+  }
+  .maplink:hover{background:var(--sea-deep);color:#fff;border-color:var(--sea-deep);}
+  .maplink svg{width:13px;height:13px;flex:none;}
+
+  .tips{background:#0e5a6b;color:#eaf6f6;border-radius:20px;padding:32px 30px;margin-top:8px;}
+  .tips h3{font-family:'Gowun Batang',serif;font-size:1.3rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+  .tips ul{list-style:none;display:grid;gap:12px;}
+  .tips li{font-size:.9rem;padding-left:22px;position:relative;color:#cfe6e6;}
+  .tips li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--coral);}
+  .tips li strong{color:#fff;font-weight:700;}
+
+  footer{text-align:center;padding:40px 22px 60px;color:var(--muted);font-size:.82rem;}
+  footer .line{width:40px;height:2px;background:var(--coral);margin:0 auto 18px;}
+
+  @media(max-width:540px){
+    .day-head{flex-wrap:wrap;padding:22px 20px 16px;}
+    .day-head .tag{margin-left:0;order:3;width:100%;text-align:center;}
+    .timeline{padding:10px 20px 24px;}
+    .tips{padding:26px 22px;}
+    .lang-bar{top:10px;right:10px;}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .day{animation:rise .6s ease both;}
+    .day:nth-child(2){animation-delay:.08s;}
+    .day:nth-child(3){animation-delay:.16s;}
+    @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <button id="btn-ko" class="active" onclick="setLang('ko')">한국어</button>
+  <button id="btn-en" onclick="setLang('en')">English</button>
+  <button id="btn-tl" onclick="setLang('tl')">Tagalog</button>
+</div>
+
+<header class="hero">
+  <p class="eyebrow" data-ko="2박 3일 · 해운대 베이스" data-en="2 Nights 3 Days · Based in Haeundae" data-tl="2 gabi 3 araw · Base sa Haeundae">2박 3일 · 해운대 베이스</p>
+  <h1>부산<span class="sub">BUSAN · 7.10 FRI — 7.12 SUN</span></h1>
+  <div class="meta">
+    <span data-ko="🚄 부산역 도착" data-en="🚄 Arrive Busan Station" data-tl="🚄 Dating sa Busan Station">🚄 부산역 도착</span>
+    <span data-ko="🏨 해운대 숙박" data-en="🏨 Stay in Haeundae" data-tl="🏨 Tuloy sa Haeundae">🏨 해운대 숙박</span>
+    <span data-ko="🌊 바다 · 미식 · 야경" data-en="🌊 Sea · Food · Night view" data-tl="🌊 Dagat · Pagkain · Night view">🌊 바다 · 미식 · 야경</span>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#fbfaf6" d="M0,40 C240,80 480,0 720,32 C960,64 1200,16 1440,44 L1440,80 L0,80 Z"/>
+  </svg>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- DAY 1 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="day-num">01</div>
+      <div class="info">
+        <h2 data-ko="부산역 · 남포동에서 해운대까지" data-en="Busan Station · Nampo-dong to Haeundae" data-tl="Busan Station · Nampo-dong hanggang Haeundae">부산역 · 남포동에서 해운대까지</h2>
+        <div class="date" data-ko="7월 10일 금요일" data-en="Friday, July 10" data-tl="Hulyo 10, Biyernes">7월 10일 금요일</div>
+      </div>
+      <div class="tag" data-ko="도착 & 야경" data-en="Arrival & Night view" data-tl="Dating & Night view">도착 & 야경</div>
+    </div>
+    <div class="route-btn-wrap">
+      <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Busan+Station/Gukje+Market+Busan/BIFF+Square+Busan/Yongdusan+Park+Busan/Songdo+Bay+Station+Cable+Car+Busan/Igasomssi+Haeundae+Marine+City/The+Yacht+Suyeongman+Marina+Busan/The+Bay+101+Busan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 000-7H10a3.5 3.5 0 010-7h5.5"/></svg>
+        <span data-ko="이 날 전체 동선 지도 보기" data-en="View full route on map" data-tl="Tingnan ang buong ruta sa mapa">이 날 전체 동선 지도 보기</span>
+      </a>
+    </div>
+    <div class="timeline">
+      <div class="stop">
+        <div class="time">06:57</div>
+        <div class="name" data-ko="KTX 서울 출발" data-en="KTX departs Seoul" data-tl="Alis ng KTX sa Seoul">KTX 서울 출발<span class="badge b-see" data-ko="이동" data-en="Transit" data-tl="Biyahe">이동</span></div>
+        <div class="desc" data-ko="서울역 06:57 출발 → 부산 09:40 도착." data-en="Depart Seoul Station 6:57 AM → arrive Busan 9:40 AM." data-tl="Alis sa Seoul Station 6:57 AM → dating sa Busan 9:40 AM.">서울역 06:57 출발 → 부산 09:40 도착.</div>
+      </div>
+      <div class="stop">
+        <div class="time">09:40</div>
+        <div class="name" data-ko="부산역 도착" data-en="Arrive at Busan Station" data-tl="Dating sa Busan Station">부산역 도착</div>
+        <div class="desc" data-ko="코인락커에 짐 보관 후 출발." data-en="Store luggage in a coin locker before heading out." data-tl="Mag-iwan ng bagahe sa coin locker bago umalis.">코인락커에 짐 보관 후 출발.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%97%AD"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop meal">
+        <div class="time">09:50</div>
+        <div class="name" data-ko="영동밀면 & 돼지국밥" data-en="Yeongdong Milmyeon & Pork Gukbap" data-tl="Yeongdong Milmyeon & Dwaeji-gukbap">영동밀면 & 돼지국밥<span class="badge b-meal" data-ko="식사" data-en="Meal" data-tl="Kain">식사</span></div>
+        <div class="desc" data-ko="부산역 근처, 평점 4.7. 국밥·밀면으로 든든하게 아침 겸 이른 점심." data-en="Near Busan Station, rated 4.7. Hearty gukbap and milmyeon for a late breakfast/early lunch." data-tl="Malapit sa Busan Station, rating 4.7. Gukbap at milmyeon para sa almusal/maagang tanghalian.">부산역 근처, 평점 4.7. 국밥·밀면으로 든든하게 아침 겸 이른 점심.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EC%98%81%EB%8F%99%EB%B0%80%EB%A9%B4%20%EB%8F%BC%EC%A7%80%EA%B5%AD%EB%B0%A5%20%EB%B6%80%EC%82%B0%EC%97%AD"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">10:30</div>
+        <div class="name" data-ko="국제시장 & 부평깡통시장" data-en="Gukje Market & Bupyeong Market" data-tl="Gukje Market & Bupyeong Market">국제시장 & 부평깡통시장<span class="badge b-see" data-ko="구경" data-en="Explore" data-tl="Pasyal">구경</span></div>
+        <div class="desc" data-ko="씨앗호떡, 비빔당면 등 먹거리 투어. 남포역까지 지하철 2정거장." data-en="Street food tour: seed hotteok, bibim-dangmyeon, etc. 2 subway stops to Nampo Station." data-tl="Street food tour: hotteok, bibim-dangmyeon, atbp. 2 subway stops papuntang Nampo Station.">씨앗호떡, 비빔당면 등 먹거리 투어. 남포역까지 지하철 2정거장.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gukje%20Market%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">12:00</div>
+        <div class="name" data-ko="BIFF 광장" data-en="BIFF Square" data-tl="BIFF Square">BIFF 광장<span class="badge b-see" data-ko="구경" data-en="Explore" data-tl="Pasyal">구경</span></div>
+        <div class="desc" data-ko="영화제 핸드프린팅과 남포동 거리 구경." data-en="See the film festival handprints and stroll Nampo-dong." data-tl="Handprint ng film festival at pamamasyal sa kalye ng Nampo-dong.">영화제 핸드프린팅과 남포동 거리 구경.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BIFF%20Square%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop cafe">
+        <div class="time">13:00</div>
+        <div class="name" data-ko="광복동12시" data-en="Gwangbokdong 12si (Cafe)" data-tl="Gwangbokdong 12si (Cafe)">광복동12시<span class="badge b-cafe" data-ko="카페" data-en="Cafe" data-tl="Cafe">카페</span></div>
+        <div class="desc" data-ko="평점 4.9 핸드드립 카페. 쇼핑 골목 안에서 다리 쉬어가기." data-en="Rated 4.9 hand-drip cafe. Rest your legs inside the shopping alley." data-tl="Rating 4.9 hand-drip cafe. Magpahinga sa loob ng shopping alley.">평점 4.9 핸드드립 카페. 쇼핑 골목 안에서 다리 쉬어가기.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EA%B4%91%EB%B3%B5%EB%8F%9912%EC%8B%9C%20%EB%B6%80%EC%82%B0"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">14:00</div>
+        <div class="name" data-ko="용두산공원 & 부산타워" data-en="Yongdusan Park & Busan Tower" data-tl="Yongdusan Park & Busan Tower">용두산공원 & 부산타워<span class="badge b-see" data-ko="구경" data-en="Explore" data-tl="Pasyal">구경</span></div>
+        <div class="desc" data-ko="에스컬레이터로 올라 시내·항구 조망." data-en="Take the escalator up for city and harbor views." data-tl="Umakyat gamit ang escalator para sa view ng lungsod at daungan.">에스컬레이터로 올라 시내·항구 조망.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yongdusan%20Park%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">15:00</div>
+        <div class="name" data-ko="송도해상케이블카 (에어크루즈)" data-en="Songdo Marine Cable Car (Air Cruise)" data-tl="Songdo Marine Cable Car (Air Cruise)">송도해상케이블카 (에어크루즈)<span class="badge b-see" data-ko="체험" data-en="Experience" data-tl="Karanasan">체험</span></div>
+        <div class="desc" data-ko="남포동에서 가까운 서쪽. 바다 위를 건너는 케이블카, 크리스탈(유리바닥) 캐빈도 선택 가능. 왕복 약 1시간~1시간 반. 이후 해운대로 이동." data-en="West side, near Nampo-dong. Cable car crossing the sea, with an optional crystal (glass-floor) cabin. Round trip about 1–1.5 hrs. Then head to Haeundae." data-tl="Sa kanluran, malapit sa Nampo-dong. Cable car sa ibabaw ng dagat, may crystal (glass-floor) cabin option. Balikan mga 1–1.5 oras. Pagkatapos, tungo sa Haeundae.">남포동에서 가까운 서쪽. 바다 위를 건너는 케이블카, 크리스탈(유리바닥) 캐빈도 선택 가능. 왕복 약 1시간~1시간 반. 이후 해운대로 이동.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Songdo%20Bay%20Station%20Cable%20Car%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">16:00</div>
+        <div class="name" data-ko="해운대 호텔 체크인" data-en="Haeundae Hotel Check-in" data-tl="Haeundae Hotel Check-in">해운대 호텔 체크인<span class="badge b-see" data-ko="숙소" data-en="Stay" data-tl="Tuluyan">숙소</span></div>
+        <div class="desc" data-ko="송도에서 해운대로 이동해 체크인. 짐 풀고 잠시 휴식 후 저녁 일정 시작." data-en="Travel from Songdo to Haeundae and check in. Unpack, rest a bit, then start the evening." data-tl="Mula Songdo papuntang Haeundae, mag-check in. Mag-ayos ng gamit at magpahinga bago ang hapunan.">송도에서 해운대로 이동해 체크인. 짐 풀고 잠시 휴식 후 저녁 시작.</div>
+      </div>
+      <div class="stop meal">
+        <div class="time">17:00</div>
+        <div class="name" data-ko="이가솜씨 (마린시티)" data-en="Igasomssi (Marine City)" data-tl="Igasomssi (Marine City)">이가솜씨 (마린시티)<span class="badge b-meal" data-ko="저녁" data-en="Dinner" data-tl="Hapunan">저녁</span></div>
+        <div class="desc" data-ko="광안대교·오륙도가 보이는 오션뷰 한식당. 조개칼국수·보쌈·해물파전 추천. 요트투어 전 여유있게 저녁." data-en="Ocean-view Korean restaurant facing Gwangan Bridge and Oryukdo. Try clam kalguksu, bossam, seafood pajeon. Relaxed dinner before the yacht tour." data-tl="Korean restaurant na may ocean view ng Gwangan Bridge at Oryukdo. Subukan ang clam kalguksu, bossam, seafood pajeon. Kain nang maaga bago ang yacht tour."><strong data-ko="오션뷰 한식" data-en="Ocean-view Korean" data-tl="Ocean-view Korean">오션뷰 한식</strong> · 조개칼국수·보쌈·해물파전.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Igasomssi%20Haeundae%20Marine%20City%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">18:30</div>
+        <div class="name" data-ko="요트야로 이동 (18:30 도착)" data-en="Head to The Yacht (arrive 6:30 PM)" data-tl="Papunta sa The Yacht (dating 6:30 PM)">요트야로 이동 (18:30 도착)<span class="badge b-see" data-ko="이동" data-en="Transit" data-tl="Biyahe">이동</span></div>
+        <div class="desc" data-ko="이가솜씨에서 택시 5분. 7시 예약이라 30분 전 도착." data-en="5-min taxi from Igasomssi. 7 PM booking, so arrive 30 min early." data-tl="5 minutong taxi mula sa Igasomssi. Dating 30 minuto bago ang 7 PM reservation.">이가솜씨에서 택시 5분. 7시 예약이라 30분 전 도착.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The%20Yacht%20Suyeongman%20Marina%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">19:00</div>
+        <div class="name" data-ko="요트야 요트투어 (예약)" data-en="The Yacht Tour (booked)" data-tl="The Yacht Tour (reserved)">요트야 요트투어 (예약)<span class="badge b-see" data-ko="체험" data-en="Experience" data-tl="Karanasan">체험</span></div>
+        <div class="desc" data-ko="바다 위에서 광안대교·마린시티 야경 감상. 약 1시간." data-en="Night view of Gwangan Bridge and Marine City from the sea. About 1 hr." data-tl="Night view ng Gwangan Bridge at Marine City mula sa dagat. Mga 1 oras."><strong data-ko="요트투어" data-en="Yacht tour" data-tl="Yacht tour">요트투어</strong> · 바다 위에서 광안대교·마린시티 야경. 약 1시간.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The%20Yacht%20Suyeongman%20Marina%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">20:15</div>
+        <div class="name" data-ko="더베이101" data-en="The Bay 101" data-tl="The Bay 101">더베이101<span class="badge b-see" data-ko="야경" data-en="Night view" data-tl="Night view">야경</span></div>
+        <div class="desc" data-ko="마린시티 빌딩숲과 광안대교 야경 명소. 입장료 없음. 완전히 어두워진 밤 야경을 보며 맥주·음료 한 잔으로 마무리." data-en="Famous night-view spot of Marine City skyline and Gwangan Bridge. No entrance fee. Wrap up with a beer or drink under the fully lit night view." data-tl="Sikat na night view spot ng Marine City at Gwangan Bridge. Walang entrance fee. Tapusin ang gabi sa beer o inumin habang tinatanaw ang night view."><strong data-ko="야경" data-en="Night view" data-tl="Night view">야경</strong> · 마린시티 빌딩숲과 광안대교. 입장료 없음, 맥주·음료로 마무리.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The%20Bay%20101%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="day-num">02</div>
+      <div class="info">
+        <h2 data-ko="용궁사 · 블루라인파크 · 조개구이" data-en="Yonggungsa · Blue Line Park · Grilled Clams" data-tl="Yonggungsa · Blue Line Park · Grilled Clams">용궁사 · 블루라인파크 · 조개구이</h2>
+        <div class="date" data-ko="7월 11일 토요일" data-en="Saturday, July 11" data-tl="Hulyo 11, Sabado">7월 11일 토요일</div>
+      </div>
+      <div class="tag" data-ko="해안 절경" data-en="Coastal Views" data-tl="Coastal View">해안 절경</div>
+    </div>
+    <div class="route-btn-wrap">
+      <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Haeundae+Market+Busan/Haedong+Yonggungsa+Temple/Blue+Line+Park+Songjeong+Station+Busan/Daritdol+Observatory+Cheongsapo+Busan/Blue+Line+Park+Cheongsapo+Station+Busan/Jogaebyu+Haeundae+Cheongsapo+Busan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 000-7H10a3.5 3.5 0 010-7h5.5"/></svg>
+        <span data-ko="이 날 전체 동선 지도 보기" data-en="View full route on map" data-tl="Tingnan ang buong ruta sa mapa">이 날 전체 동선 지도 보기</span>
+      </a>
+    </div>
+    <div class="timeline">
+      <div class="stop">
+        <div class="time">08:30</div>
+        <div class="name" data-ko="해운대시장" data-en="Haeundae Market" data-tl="Haeundae Market">해운대시장<span class="badge b-see" data-ko="구경" data-en="Explore" data-tl="Pasyal">구경</span></div>
+        <div class="desc" data-ko="아침 겸 길거리 음식 구경. 씨앗호떡·어묵·완당 등. 이후 용궁사로 이동." data-en="Breakfast and street food: seed hotteok, fish cake, wandang, etc. Then head to Yonggungsa." data-tl="Almusal at street food. Hotteok, eomuk, wandang, atbp. Pagkatapos, tungo sa Yonggungsa.">아침 겸 길거리 음식 구경. 씨앗호떡·어묵·완당 등. 이후 용궁사로 이동.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Haeundae%20Market%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">09:30</div>
+        <div class="name" data-ko="해동용궁사" data-en="Haedong Yonggungsa Temple" data-tl="Haedong Yonggungsa Temple">해동용궁사<span class="badge b-see" data-ko="구경" data-en="Explore" data-tl="Pasyal">구경</span></div>
+        <div class="desc" data-ko="해운대에서 버스/택시로 이동. 해안 절벽에 지어진 독특한 사찰. 오전 일찍 가면 덜 붐빔." data-en="Bus/taxi from Haeundae. A unique temple built on seaside cliffs. Less crowded early morning." data-tl="Bus/taxi mula Haeundae. Natatanging templong nakatayo sa bangin sa tabing-dagat. Mas kaunti ang tao kung maaga.">해운대에서 버스/택시로 이동. 해안 절벽에 지어진 독특한 사찰. 오전 일찍 가면 덜 붐빔.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Haedong%20Yonggungsa%20Temple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop cafe">
+        <div class="time">12:00</div>
+        <div class="name" data-ko="도깨비방앗간 (한옥카페)" data-en="Dokkaebi Bangatgan (Hanok Cafe)" data-tl="Dokkaebi Bangatgan (Hanok Cafe)">도깨비방앗간 (한옥카페)<span class="badge b-cafe" data-ko="점심·카페" data-en="Lunch·Cafe" data-tl="Tanghalian·Cafe">점심·카페</span></div>
+        <div class="desc" data-ko="용궁사 입구 앞, 평점 4.9. 쌀빙수·떡세트·쌍화차 등 전통 디저트. 이후 송정으로 이동." data-en="In front of Yonggungsa entrance, rated 4.9. Traditional desserts: rice bingsu, rice cake set, ssanghwacha. Then head to Songjeong." data-tl="Sa harap ng pasukan ng Yonggungsa, rating 4.9. Rice bingsu, rice cake set, herbal tea. Pagkatapos, tungo sa Songjeong.">용궁사 입구 앞, 평점 4.9. 쌀빙수·떡세트·쌍화차 등 전통 디저트. 이후 송정으로 이동.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EB%8F%84%EA%B9%A8%EB%B9%84%EB%B0%A9%EC%95%97%EA%B0%84%20%EC%9A%A9%EA%B6%81%EC%82%AC"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">14:00</div>
+        <div class="name" data-ko="해변열차 ① 송정 → 청사포·다릿돌" data-en="Beach Train ① Songjeong → Cheongsapo·Daritdol" data-tl="Beach Train ① Songjeong → Cheongsapo·Daritdol">해변열차 ① 송정 → 청사포·다릿돌<span class="badge b-see" data-ko="체험" data-en="Experience" data-tl="Karanasan">체험</span></div>
+        <div class="desc" data-ko="송정정거장에서 해변열차 탑승. 다릿돌전망대(유리바닥)·청사포에서 하차해 구경. 슬램덩크 횡단보도 포토스팟." data-en="Board the beach train at Songjeong Station. Get off at Daritdol Observatory (glass floor) and Cheongsapo. Slam Dunk crossing photo spot." data-tl="Sumakay sa Songjeong Station. Bumaba sa Daritdol Observatory (glass floor) at Cheongsapo. Slam Dunk crossing photo spot.">송정정거장에서 해변열차 탑승. 다릿돌전망대(유리바닥)·청사포에서 하차해 구경. 슬램덩크 횡단보도 포토스팟.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Blue%20Line%20Park%20Songjeong%20Station%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">15:30</div>
+        <div class="name" data-ko="다릿돌전망대 & 청사포 구경" data-en="Daritdol Observatory & Cheongsapo" data-tl="Daritdol Observatory & Cheongsapo">다릿돌전망대 & 청사포 구경<span class="badge b-see" data-ko="구경" data-en="Explore" data-tl="Pasyal">구경</span></div>
+        <div class="desc" data-ko="다릿돌전망대에서 바다 조망, 청사포 등대·바닷가 산책. 해변열차는 자유롭게 타고내림 가능." data-en="Sea views from Daritdol Observatory, walk the Cheongsapo lighthouse and shore. The beach train is hop-on hop-off." data-tl="Tanawin ang dagat sa Daritdol, maglakad sa parola at tabing-dagat ng Cheongsapo. Hop-on hop-off ang beach train.">다릿돌전망대에서 바다 조망, 청사포 등대·바닷가 산책.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Daritdol%20Observatory%20Cheongsapo%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">16:30</div>
+        <div class="name" data-ko="해변열차 ② 청사포 → 미포/송정" data-en="Beach Train ② Cheongsapo → Mipo/Songjeong" data-tl="Beach Train ② Cheongsapo → Mipo/Songjeong">해변열차 ② 청사포 → 미포/송정<span class="badge b-see" data-ko="체험" data-en="Experience" data-tl="Karanasan">체험</span></div>
+        <div class="desc" data-ko="구경 후 해변열차 다시 탑승. 청사포 조개구이집으로 이동해 저녁." data-en="Board the beach train again after sightseeing. Head to the Cheongsapo grilled-clam spot for dinner." data-tl="Sumakay muli sa beach train pagkatapos mamasyal. Tungo sa grilled clam restaurant sa Cheongsapo para sa hapunan.">구경 후 해변열차 다시 탑승. 청사포 조개구이집으로 이동.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Blue%20Line%20Park%20Cheongsapo%20Station%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop meal">
+        <div class="time">17:00</div>
+        <div class="name" data-ko="조개뷰 해운대본점" data-en="Jogaebyu Haeundae (Grilled Clams)" data-tl="Jogaebyu Haeundae (Grilled Clams)">조개뷰 해운대본점<span class="badge b-meal" data-ko="저녁" data-en="Dinner" data-tl="Hapunan">저녁</span></div>
+        <div class="desc" data-ko="조개구이 · 청사포, 평점 4.9. 신선한 조개 세트, 주말 예약 권장." data-en="Grilled clams · Cheongsapo, rated 4.9. Fresh clam sets, booking advised on weekends." data-tl="Grilled clams · Cheongsapo, rating 4.9. Sariwang clam set, mag-reserba sa weekend."><strong data-ko="조개구이" data-en="Grilled clams" data-tl="Grilled clams">조개구이</strong> · 청사포, 평점 4.9. 신선한 조개 세트, 주말 예약 권장.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EC%A1%B0%EA%B0%9C%EB%B7%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%EB%B3%B8%EC%A0%90%20%EC%B2%AD%EC%82%AC%ED%8F%AC"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="day">
+    <div class="day-head">
+      <div class="day-num">03</div>
+      <div class="info">
+        <h2 data-ko="자갈치시장에서 마무리" data-en="Wrap Up at Jagalchi Market" data-tl="Pagtatapos sa Jagalchi Market">자갈치시장에서 마무리</h2>
+        <div class="date" data-ko="7월 12일 일요일" data-en="Sunday, July 12" data-tl="Hulyo 12, Linggo">7월 12일 일요일</div>
+      </div>
+      <div class="tag" data-ko="체크아웃 & 귀가" data-en="Check-out & Departure" data-tl="Check-out & Uwi">체크아웃 & 귀가</div>
+    </div>
+    <div class="route-btn-wrap">
+      <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Haeundae/Jagalchi+Market+Busan/Notice+1950+Busan/Busan+Station">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 000-7H10a3.5 3.5 0 010-7h5.5"/></svg>
+        <span data-ko="이 날 전체 동선 지도 보기" data-en="View full route on map" data-tl="Tingnan ang buong ruta sa mapa">이 날 전체 동선 지도 보기</span>
+      </a>
+    </div>
+    <div class="timeline">
+      <div class="stop">
+        <div class="time">10:00</div>
+        <div class="name" data-ko="호텔 체크아웃" data-en="Hotel check-out" data-tl="Hotel check-out">호텔 체크아웃</div>
+        <div class="desc" data-ko="해운대 → 자갈치시장 이동 (지하철 약 40분 또는 택시)." data-en="Haeundae → Jagalchi Market (subway ~40 min or taxi)." data-tl="Haeundae → Jagalchi Market (subway ~40 min o taxi).">해운대 → 자갈치시장 이동 (지하철 약 40분 또는 택시).</div>
+      </div>
+      <div class="stop meal">
+        <div class="time">10:45</div>
+        <div class="name" data-ko="자갈치시장 · 총각상회 (183번)" data-en="Jagalchi Market · Chonggak Sanghoe (No.183)" data-tl="Jagalchi Market · Chonggak Sanghoe (No.183)">자갈치시장 · 총각상회 (183번)<span class="badge b-meal" data-ko="식사" data-en="Meal" data-tl="Kain">식사</span></div>
+        <div class="desc" data-ko="해산물 · 좌판에서 골라 2층에서 조리. 게딱지 볶음밥 추천. kg당 가격 먼저 확인. KTX 시간 맞춰 이른 점심." data-en="Seafood · pick at the stall, cooked on the 2nd floor. Try crab-shell fried rice. Check price per kg first. Early lunch to catch the KTX." data-tl="Seafood · Pumili sa stall, lutuin sa 2nd floor. Subukan ang crab fried rice. Tanungin muna ang presyo kada kg. Maagang tanghalian para sa KTX."><strong data-ko="해산물" data-en="Seafood" data-tl="Seafood">해산물</strong> · 좌판에서 골라 2층에서 조리. 게딱지 볶음밥 추천. kg당 가격 먼저 확인.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jagalchi%20Market%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop cafe">
+        <div class="time">12:15</div>
+        <div class="name" data-ko="Notice 1950 (부산역 근처)" data-en="Notice 1950 (near Busan Station)" data-tl="Notice 1950 (malapit sa Busan Station)">Notice 1950 (부산역 근처)<span class="badge b-cafe" data-ko="카페" data-en="Cafe" data-tl="Cafe">카페</span></div>
+        <div class="desc" data-ko="자갈치에서 부산역 방향 디저트 카페. 커피·디저트로 가볍게 마무리. KTX 전 짧게." data-en="Dessert cafe toward Busan Station from Jagalchi. A light coffee-and-dessert wrap-up. Keep it short before the KTX." data-tl="Dessert cafe papuntang Busan Station mula Jagalchi. Magaan na coffee at dessert. Panandalian lang bago ang KTX.">자갈치에서 부산역 방향 디저트 카페. 커피·디저트로 가볍게 마무리. KTX 전 짧게.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Notice%201950%20Busan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">13:30</div>
+        <div class="name" data-ko="부산역 도착 & 탑승 준비" data-en="Arrive Busan Station & board" data-tl="Dating sa Busan Station & board">부산역 도착 & 탑승 준비<span class="badge b-see" data-ko="이동" data-en="Transit" data-tl="Biyahe">이동</span></div>
+        <div class="desc" data-ko="짐 찾고 출발 준비. 주말이라 붐빌 수 있으니 여유있게." data-en="Grab luggage and get ready. Allow extra time — weekends can be busy." data-tl="Kunin ang bagahe at maghanda. Maaga na — puwedeng matao sa weekend.">짐 찾고 출발 준비. 주말이라 붐빌 수 있으니 여유있게.</div>
+        <a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EB%B6%80%EC%82%B0%EC%97%AD"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg><span data-ko="지도 열기" data-en="Open in map" data-tl="Buksan sa mapa">지도 열기</span></a>
+      </div>
+      <div class="stop">
+        <div class="time">14:30</div>
+        <div class="name" data-ko="KTX 서울행 출발" data-en="KTX to Seoul departs" data-tl="Alis ng KTX papuntang Seoul">KTX 서울행 출발<span class="badge b-see" data-ko="귀가" data-en="Departure" data-tl="Uwi">귀가</span></div>
+        <div class="desc" data-ko="14:30 KTX 탑승. 부산 여행 마무리!" data-en="Board the 2:30 PM KTX. End of the Busan trip!" data-tl="Sumakay sa 2:30 PM KTX. Tapos na ang biyahe sa Busan!">14:30 KTX 탑승. 부산 여행 마무리!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section class="tips">
+    <h3 data-ko="🧭 챙길 것" data-en="🧭 Good to Know" data-tl="🧭 Mga Paalala">🧭 챙길 것</h3>
+    <ul>
+      <li data-ko="<strong>요트투어·조개구이</strong>는 인기 업체라 미리 예약하세요 (특히 주말 저녁)." data-en="Book the <strong>yacht tour and grilled clams</strong> ahead — they are popular (especially weekend evenings)." data-tl="<strong>Yacht tour at grilled clams</strong> ay sikat kaya mag-book nang maaga (lalo na weekend gabi).">
+        <strong>요트투어·조개구이</strong>는 인기 업체라 미리 예약하세요 (특히 주말 저녁).</li>
+      <li data-ko="<strong>7월 부산</strong>은 무덥고 장마 가능성이 있어요. 우산·양산 챙기고 야외 일정은 날씨 보고 조정." data-en="<strong>Busan in July</strong> is hot with possible monsoon rain. Bring an umbrella and adjust outdoor plans by the weather." data-tl="<strong>Busan sa Hulyo</strong> ay mainit at posibleng maulan. Magdala ng payong at ayusin ang outdoor plans base sa panahon.">
+        <strong>7월 부산</strong>은 무덥고 장마 가능성이 있어요. 우산·양산 챙기고 야외 일정은 날씨 보고 조정.</li>
+      <li data-ko="<strong>바다 위 요트</strong>는 바람이 있으니 얇은 겉옷 하나. (무료 담요 제공)" data-en="It is windy <strong>on the yacht</strong>, so bring a light jacket. (Free blankets provided.)" data-tl="<strong>Sa yacht</strong> may hangin kaya magdala ng manipis na jacket. (May libreng kumot.)">
+        <strong>바다 위 요트</strong>는 바람이 있으니 얇은 겉옷 하나. (무료 담요 제공)</li>
+      <li data-ko="<strong>지도 열기</strong> 버튼을 누르면 구글 지도에서 각 장소가 바로 열려요." data-en="Tap <strong>Open in map</strong> to open each place directly in Google Maps." data-tl="Pindutin ang <strong>Buksan sa mapa</strong> para direktang makita ang bawat lugar sa Google Maps.">
+        <strong>지도 열기</strong> 버튼을 누르면 구글 지도에서 각 장소가 바로 열려요.</li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="line"></div>
+  <span data-ko="부산 2박 3일 · 해운대 베이스 · 7월 10–12일" data-en="Busan 2 Nights 3 Days · Based in Haeundae · July 10–12" data-tl="Busan 2 gabi 3 araw · Base sa Haeundae · Hulyo 10–12">부산 2박 3일 · 해운대 베이스 · 7월 10–12일</span>
+</footer>
+
+<script>
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-ko]').forEach(function(el){
+      var val = el.getAttribute('data-' + lang);
+      if(val !== null) el.innerHTML = val;
+    });
+    document.getElementById('btn-ko').classList.toggle('active', lang === 'ko');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-tl').classList.toggle('active', lang === 'tl');
+  }
+</script>
+
+</body>
+</html>
